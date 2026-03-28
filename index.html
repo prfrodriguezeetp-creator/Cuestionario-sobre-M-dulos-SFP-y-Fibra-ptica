@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Cuestionario: Módulos SFP y Fibra Óptica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b1120 0%, #111827 100%);
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            padding: 1rem;
+            color: #eef2ff;
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(20, 28, 45, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(59, 130, 246, 0.3);
+            padding: 1.5rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #2a3b66;
+            padding-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #b0d4ff, #4f9eff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .sub {
+            color: #99a7c9;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .instructions {
+            background: #0f172ed9;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #3b82f6;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .score-bar {
+            background: #030717;
+            border-radius: 2rem;
+            padding: 0.6rem 1rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1rem;
+            border: 1px solid #2e4a7a;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-card {
+            background: #11182dd9;
+            border-radius: 1.2rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.2rem;
+            transition: all 0.2s ease;
+            border: 1px solid #2a3860;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            color: #eef3ff;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .q-num {
+            background: #2a3e6b;
+            border-radius: 30px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem 0.7rem;
+            border-radius: 1rem;
+            transition: background 0.15s;
+            background: #0b1125;
+            border: 1px solid #2a345b;
+        }
+
+        .option:hover {
+            background: #1a2442;
+            border-color: #5a7dcf;
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.1rem;
+            height: 1.1rem;
+            border: 2px solid #6c80b0;
+            border-radius: 50%;
+            margin-top: 0.1rem;
+            cursor: pointer;
+            background: #0f1428;
+            transition: 0.1s;
+            flex-shrink: 0;
+        }
+
+        input[type="radio"]:checked {
+            background-color: #2c7be5;
+            border-color: #2c7be5;
+            box-shadow: inset 0 0 0 3px #0f1428;
+        }
+
+        .option label {
+            flex: 1;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            cursor: pointer;
+            color: #dfe7ff;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .feedback {
+            margin-top: 0.8rem;
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.8rem;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            background: #0a1122aa;
+            border-left: 4px solid;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .feedback.correct {
+            border-left-color: #22c55e;
+            background: #0a2a1e40;
+        }
+
+        .feedback.incorrect {
+            border-left-color: #ef4444;
+            background: #2a1a1e40;
+        }
+
+        .feedback-icon {
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .feedback span:last-child {
+            flex: 1;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            border: none;
+            background: #2f3b60;
+            color: white;
+            font-weight: 600;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: #3e4c78;
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 1.5rem;
+            color: #6e7b9e;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 0.5rem;
+            }
+            .quiz-container {
+                padding: 1rem;
+                border-radius: 1.5rem;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .question-card {
+                padding: 0.8rem 1rem;
+            }
+            .option {
+                padding: 0.4rem 0.6rem;
+            }
+            .option label {
+                font-size: 0.85rem;
+            }
+            .feedback {
+                font-size: 0.8rem;
+                padding: 0.5rem 0.7rem;
+            }
+            .score-bar {
+                font-size: 0.9rem;
+                padding: 0.5rem;
+            }
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .option label {
+                font-size: 0.8rem;
+            }
+            .question-text {
+                font-size: 0.9rem;
+            }
+            .instructions {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="header">
+        <h1>🔌 Módulos SFP y Fibra Óptica</h1>
+        <div class="sub">Cuestionario interactivo · Velocidades, tecnologías y buenas prácticas</div>
+    </div>
+    <div class="instructions">
+        📘 <strong>Instrucciones:</strong> Selecciona la opción correcta para cada pregunta. Al elegir una respuesta, recibirás retroalimentación inmediata (✅ correcta / ❌ incorrecta) y verás la respuesta modelo. El contador de aciertos se actualiza automáticamente. Puedes reiniciar el cuestionario cuando lo desees.
+    </div>
+
+    <div class="score-bar" id="scoreDisplay">🎯 Aciertos: 0 / 20</div>
+
+    <div id="quizContainer"></div>
+
+    <div class="button-group">
+        <button id="resetBtn" class="btn">⟳ Reiniciar cuestionario</button>
+    </div>
+
+    <footer>📌 Basado en estándares de redes ópticas · SFP, SFP+, fibra monomodo/multimodo, tecnologías DWDM/PAM4.</footer>
+</div>
+
+<script>
+    // Preguntas, opciones, respuesta correcta y breve explicación
+    const questions = [
+        {
+            text: "¿Cuál es la velocidad máxima típica que soporta un módulo SFP estándar?",
+            options: [
+                { value: "a", text: "1 Gbps" },
+                { value: "b", text: "4.25 Gbps" },
+                { value: "c", text: "10 Gbps" },
+                { value: "d", text: "100 Gbps" }
+            ],
+            correct: "b",
+            explanation: "El módulo SFP estándar soporta velocidades de hasta 4.25 Gbps, adecuado para Gigabit Ethernet y aplicaciones similares."
+        },
+        {
+            text: "¿Qué ventaja principal ofrece el módulo SFP+ frente al SFP convencional?",
+            options: [
+                { value: "a", text: "Es de mayor tamaño físico." },
+                { value: "b", text: "Consume más energía." },
+                { value: "c", text: "Soporta velocidades superiores, de hasta 10 Gbps." },
+                { value: "d", text: "Solo funciona con fibra multimodo." }
+            ],
+            correct: "c",
+            explanation: "SFP+ es la versión mejorada diseñada para redes de 10 Gigabit Ethernet, manteniendo el mismo factor de forma que SFP."
+        },
+        {
+            text: "¿Qué tipo de fibra es la más adecuada para cubrir largas distancias (superiores a 10 km)?",
+            options: [
+                { value: "a", text: "Fibra Multimodo (MMF)" },
+                { value: "b", text: "Fibra de cobre" },
+                { value: "c", text: "Fibra Monomodo (SMF)" },
+                { value: "d", text: "Cable coaxial" }
+            ],
+            correct: "c",
+            explanation: "La fibra monomodo (SMF) es la campeona de largas distancias, alcanzando decenas o cientos de kilómetros sin repetidores."
+        },
+        {
+            text: "¿En qué entorno es más común el uso de fibra multimodo (MMF)?",
+            options: [
+                { value: "a", text: "Conexiones entre ciudades." },
+                { value: "b", text: "Centros de datos y distancias menores a 500 m." },
+                { value: "c", text: "Redes de acceso submarinas." },
+                { value: "d", text: "Enlaces de televisión satelital." }
+            ],
+            correct: "b",
+            explanation: "La fibra multimodo (MMF) es común en centros de datos, edificios y distancias cortas (hasta 500 m)."
+        },
+        {
+            text: "¿Cuáles son las longitudes de onda típicas mencionadas para estos módulos?",
+            options: [
+                { value: "a", text: "600nm, 700nm, 800nm" },
+                { value: "b", text: "850nm, 1310nm, 1550nm" },
+                { value: "c", text: "900nm, 1200nm, 1800nm" },
+                { value: "d", text: "10Gb, 40Gb, 100Gb" }
+            ],
+            correct: "b",
+            explanation: "Las longitudes de onda estándar son 850 nm (multimodo), 1310 nm y 1550 nm (monomodo)."
+        },
+        {
+            text: "¿Qué conector se describe como pequeño y muy común en estas infraestructuras?",
+            options: [
+                { value: "a", text: "SC" },
+                { value: "b", text: "ST" },
+                { value: "c", text: "LC" },
+                { value: "d", text: "FC" }
+            ],
+            correct: "c",
+            explanation: "El conector LC (Lucent Connector) es de tamaño reducido y muy utilizado en equipos de alta densidad, especialmente con SFP/SFP+."
+        },
+        {
+            text: "¿Qué estándar de cableado se utiliza específicamente para la fibra monomodo?",
+            options: [
+                { value: "a", text: "OM1 a OM4" },
+                { value: "b", text: "Cat6" },
+                { value: "c", text: "OS1 y OS2" },
+                { value: "d", text: "RJ45" }
+            ],
+            correct: "c",
+            explanation: "OS1 y OS2 son los estándares para cable de fibra monomodo, mientras que OM1-OM4 corresponden a fibra multimodo."
+        },
+        {
+            text: "¿Cuáles son los tres elementos fundamentales que componen un cable de fibra óptica?",
+            options: [
+                { value: "a", text: "Cobre, plástico y aislante." },
+                { value: "b", text: "Núcleo, revestimiento y cubierta." },
+                { value: "c", text: "Conector, cable y switch." },
+                { value: "d", text: "Láser, receptor y lente." }
+            ],
+            correct: "b",
+            explanation: "El núcleo (guía de luz), revestimiento (cladding) y cubierta protectora son los componentes esenciales."
+        },
+        {
+            text: "En la gestión de módulos, ¿qué parámetros se monitorean para mantener la estabilidad?",
+            options: [
+                { value: "a", text: "Solo la velocidad de descarga." },
+                { value: "b", text: "Potencia óptica, temperatura y voltaje." },
+                { value: "c", text: "El color del cable y el etiquetado." },
+                { value: "d", text: "Únicamente la dirección IP." }
+            ],
+            correct: "b",
+            explanation: "Los módulos SFP/SFP+ proporcionan monitoreo DDM (Digital Diagnostic Monitoring) que incluye potencia óptica, temperatura y voltaje."
+        },
+        {
+            text: "¿Qué tecnología avanzada permite transmitir múltiples señales en diferentes longitudes de onda en una sola fibra de forma densa?",
+            options: [
+                { value: "a", text: "CWDM" },
+                { value: "b", text: "BiDi SFP" },
+                { value: "c", text: "DWDM" },
+                { value: "d", text: "PAM4" }
+            ],
+            correct: "c",
+            explanation: "DWDM (Dense Wavelength Division Multiplexing) permite multiplexar hasta 80 canales en una fibra con separación de 0.8 nm."
+        },
+        {
+            text: "¿Cuál es la función principal de la tecnología PAM4?",
+            options: [
+                { value: "a", text: "Enviar datos en dos direcciones por un solo cable." },
+                { value: "b", text: "Aumentar la capacidad de transmisión doblando la cantidad de bits por símbolo." },
+                { value: "c", text: "Reducir el tamaño físico del conector LC." },
+                { value: "d", text: "Limpiar automáticamente los conectores sucios." }
+            ],
+            correct: "b",
+            explanation: "PAM4 (Pulse Amplitude Modulation 4) utiliza 4 niveles de amplitud para transmitir 2 bits por símbolo, duplicando la eficiencia espectral."
+        },
+        {
+            text: "¿Qué característica define a un módulo BiDi SFP?",
+            options: [
+                { value: "a", text: "Requiere dos cables de fibra para funcionar." },
+                { value: "b", text: "Solo funciona en distancias mayores a 100 km." },
+                { value: "c", text: "Utiliza un solo hilo de fibra para enviar y recibir datos simultáneamente." },
+                { value: "d", text: "Es incompatible con switches modernos." }
+            ],
+            correct: "c",
+            explanation: "BiDi (Bidirectional) usa diferentes longitudes de onda para transmitir y recibir en una sola fibra, duplicando la capacidad del cable."
+        },
+        {
+            text: "¿Cuál es considerado el \"enemigo número uno\" y causa común de pérdida de señal?",
+            options: [
+                { value: "a", text: "El exceso de ventilación." },
+                { value: "b", text: "La suciedad en los conectores." },
+                { value: "c", text: "El uso de protocolos SNMP." },
+                { value: "d", text: "La detección automática de los módulos." }
+            ],
+            correct: "b",
+            explanation: "La suciedad en los conectores es la causa más frecuente de atenuación y pérdida de señal en enlaces de fibra óptica."
+        },
+        {
+            text: "¿Qué sucede si la potencia de la señal de luz es demasiado fuerte al llegar al receptor?",
+            options: [
+                { value: "a", text: "La conexión se vuelve 80 veces más rápida." },
+                { value: "b", text: "El receptor puede \"cegarse\" o saturarse." },
+                { value: "c", text: "Se corrigen automáticamente los bucles de red." },
+                { value: "d", text: "El cable cambia de color a rojo." }
+            ],
+            correct: "b",
+            explanation: "Si la potencia óptica supera el rango de sensibilidad del receptor, se produce saturación (sobrecarga), causando errores o daño."
+        },
+        {
+            text: "¿Qué herramienta se menciona para localizar fallas y pérdidas en enlaces largos o complejos?",
+            options: [
+                { value: "a", text: "CLI (Interfaz de línea de comandos)." },
+                { value: "b", text: "Pinzas de corte." },
+                { value: "c", text: "OTDR." },
+                { value: "d", text: "Etiquetado físico." }
+            ],
+            correct: "c",
+            explanation: "El OTDR (Optical Time Domain Reflectometer) permite caracterizar la fibra, localizar roturas, empalmes y atenuación."
+        },
+        {
+            text: "¿Cuál es una \"regla de oro\" para evitar interrupciones en la red por errores de configuración lógica?",
+            options: [
+                { value: "a", text: "Limpiar los cables con agua." },
+                { value: "b", text: "Configurar adecuadamente para prevenir bucles ópticos." },
+                { value: "c", text: "No usar módulos de diferentes marcas." },
+                { value: "d", text: "Utilizar solo fibra multimodo." }
+            ],
+            correct: "b",
+            explanation: "Evitar bucles en la topología (por ejemplo, mediante STP o configuraciones adecuadas) previene tormentas de broadcast y caídas de red."
+        },
+        {
+            text: "Según las tendencias futuras, ¿qué velocidades masivas se espera que adopte Ethernet próximamente?",
+            options: [
+                { value: "a", text: "10G y 40G" },
+                { value: "b", text: "100G y 200G" },
+                { value: "c", text: "400G y 800G" },
+                { value: "d", text: "1 Terabit por milisegundo" }
+            ],
+            correct: "c",
+            explanation: "La industria avanza hacia 400 Gigabit Ethernet (400GbE) y 800GbE para soportar el crecimiento de IA, nube y streaming."
+        },
+        {
+            text: "¿Qué beneficio ofrece la tecnología \"Optics Co-packaged\"?",
+            options: [
+                { value: "a", text: "Hace que los cables sean más gruesos y resistentes." },
+                { value: "b", text: "Integra módulos ópticos directamente en los chips para reducir latencia y consumo." },
+                { value: "c", text: "Permite usar conectores SC en lugar de LC." },
+                { value: "d", text: "Elimina la necesidad de usar fibra óptica." }
+            ],
+            correct: "b",
+            explanation: "Co-packaged optics coloca los transceptores ópticos junto al chip principal (switch/CPU) para reducir pérdidas de señal, latencia y consumo energético."
+        },
+        {
+            text: "¿En qué sectores el uso de SFP/SFP+ actúa como \"columna vertebral\"?",
+            options: [
+                { value: "a", text: "Solo en redes domésticas." },
+                { value: "b", text: "En telecomunicaciones, centros de datos y redes empresariales." },
+                { value: "c", text: "Únicamente en sistemas de vigilancia analógica." },
+                { value: "d", text: "En la fabricación de hardware de PC." }
+            ],
+            correct: "b",
+            explanation: "Los módulos SFP/SFP+ son fundamentales en infraestructuras de telecomunicaciones, data centers y redes corporativas."
+        },
+        {
+            text: "¿Qué protocolo se utiliza comúnmente para supervisar y administrar dispositivos SFP/SFP+?",
+            options: [
+                { value: "a", text: "HTTP" },
+                { value: "b", text: "SNMP" },
+                { value: "c", text: "FTP" },
+                { value: "d", text: "SMTP" }
+            ],
+            correct: "b",
+            explanation: "SNMP (Simple Network Management Protocol) se usa para monitorizar el estado de los módulos, alarmas y estadísticas a través de la red."
+        }
+    ];
+
+    let userSelections = new Array(20).fill(null);
+    let correctCount = 0;
+
+    function updateScore() {
+        document.getElementById('scoreDisplay').innerHTML = `🎯 Aciertos: ${correctCount} / 20`;
+    }
+
+    function recalcScore() {
+        let count = 0;
+        for (let i = 0; i < questions.length; i++) {
+            if (userSelections[i] === questions[i].correct) count++;
+        }
+        correctCount = count;
+        updateScore();
+    }
+
+    function showFeedback(index, selectedValue, feedbackDiv) {
+        const q = questions[index];
+        const isCorrect = (selectedValue === q.correct);
+        feedbackDiv.innerHTML = '';
+        feedbackDiv.classList.remove('correct', 'incorrect');
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'feedback-icon';
+        const messageSpan = document.createElement('span');
+        messageSpan.style.flex = '1';
+
+        if (isCorrect) {
+            feedbackDiv.classList.add('correct');
+            iconSpan.textContent = '✅';
+            messageSpan.innerHTML = `<strong>¡Correcto!</strong> ${q.explanation}`;
+        } else {
+            feedbackDiv.classList.add('incorrect');
+            iconSpan.textContent = '❌';
+            const correctOption = q.options.find(opt => opt.value === q.correct);
+            const correctText = correctOption ? correctOption.text : q.correct;
+            messageSpan.innerHTML = `<strong>Incorrecto.</strong> La respuesta correcta es: "${correctText}".<br>${q.explanation}`;
+        }
+        feedbackDiv.appendChild(iconSpan);
+        feedbackDiv.appendChild(messageSpan);
+    }
+
+    function createQuestionCard(index, q) {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `qcard-${index}`;
+
+        const qNumSpan = document.createElement('span');
+        qNumSpan.className = 'q-num';
+        qNumSpan.textContent = `Pregunta ${index+1}`;
+        const questionTextDiv = document.createElement('div');
+        questionTextDiv.className = 'question-text';
+        questionTextDiv.appendChild(qNumSpan);
+        questionTextDiv.appendChild(document.createTextNode(` ${q.text}`));
+        card.appendChild(questionTextDiv);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        q.options.forEach(opt => {
+            const optionDiv = document.createElement('div');
+            optionDiv.className = 'option';
+
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = `q${index}`;
+            radio.value = opt.value;
+            radio.id = `q${index}_${opt.value}`;
+
+            const label = document.createElement('label');
+            label.htmlFor = radio.id;
+            label.textContent = opt.text;
+
+            optionDiv.appendChild(radio);
+            optionDiv.appendChild(label);
+            optionsDiv.appendChild(optionDiv);
+
+            radio.addEventListener('change', (e) => {
+                userSelections[index] = e.target.value;
+                recalcScore();
+                const feedbackDiv = document.getElementById(`feedback-${index}`);
+                showFeedback(index, e.target.value, feedbackDiv);
+            });
+
+            if (userSelections[index] === opt.value) {
+                radio.checked = true;
+            }
+        });
+
+        card.appendChild(optionsDiv);
+
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.className = 'feedback';
+        feedbackDiv.id = `feedback-${index}`;
+        card.appendChild(feedbackDiv);
+
+        if (userSelections[index] !== null) {
+            showFeedback(index, userSelections[index], feedbackDiv);
+        }
+
+        return card;
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+        questions.forEach((q, idx) => {
+            container.appendChild(createQuestionCard(idx, q));
+        });
+    }
+
+    function resetQuiz() {
+        userSelections = new Array(20).fill(null);
+        correctCount = 0;
+        updateScore();
+        renderQuiz();
+    }
+
+    renderQuiz();
+    updateScore();
+
+    document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+</script>
+</body>
+</html>
